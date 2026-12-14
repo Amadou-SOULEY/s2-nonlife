@@ -1,0 +1,81 @@
+# Paramètres Formule Standard, règlement délégué (UE) 2015/35 consolidé (modifié par 2019/981),
+# tel qu'applicable avant le 30/01/2027. Source : EUR-Lex, texte consolidé.
+name: "SF 2015/35 (régime actuel)"
+applies_until: "2027-01-29"
+
+risk_margin:
+  cost_of_capital: 0.06
+  lambda_decay: null          # pas de facteur lambda dans le régime actuel
+  lambda_floor: null
+
+# Annexe II : écarts-types (prime, réserve) par segment, en proportion du volume.
+# « segment » = numéro du segment de l'annexe II (ordre de la matrice de l'annexe IV).
+nonlife_premium_reserve:
+  motor_liability:      {segment: 1,  premium: 0.10,  reserve: 0.09}
+  other_motor:          {segment: 2,  premium: 0.08,  reserve: 0.08}
+  marine_aviation:      {segment: 3,  premium: 0.15,  reserve: 0.11}
+  fire_property:        {segment: 4,  premium: 0.08,  reserve: 0.10}
+  general_liability:    {segment: 5,  premium: 0.14,  reserve: 0.11}
+  credit_suretyship:    {segment: 6,  premium: 0.19,  reserve: 0.172}
+  legal_expenses:       {segment: 7,  premium: 0.083, reserve: 0.055}
+  assistance:           {segment: 8,  premium: 0.064, reserve: 0.22}
+  misc_financial_loss:  {segment: 9,  premium: 0.13,  reserve: 0.20}
+  np_casualty:          {segment: 10, premium: 0.17,  reserve: 0.20}
+  np_marine:            {segment: 11, premium: 0.17,  reserve: 0.20}
+  np_property:          {segment: 12, premium: 0.17,  reserve: 0.20}
+
+# Annexe IV : corrélations entre segments 1 à 12 (même ordre que « segment » ci-dessus).
+nonlife_segment_correlation:
+  - [1.00, 0.50, 0.50, 0.25, 0.50, 0.25, 0.50, 0.25, 0.50, 0.25, 0.25, 0.25]
+  - [0.50, 1.00, 0.25, 0.25, 0.25, 0.25, 0.50, 0.50, 0.50, 0.25, 0.25, 0.25]
+  - [0.50, 0.25, 1.00, 0.25, 0.25, 0.25, 0.25, 0.50, 0.50, 0.25, 0.50, 0.25]
+  - [0.25, 0.25, 0.25, 1.00, 0.25, 0.25, 0.25, 0.50, 0.50, 0.25, 0.50, 0.50]
+  - [0.50, 0.25, 0.25, 0.25, 1.00, 0.50, 0.50, 0.25, 0.50, 0.50, 0.25, 0.25]
+  - [0.25, 0.25, 0.25, 0.25, 0.50, 1.00, 0.50, 0.25, 0.50, 0.50, 0.25, 0.25]
+  - [0.50, 0.50, 0.25, 0.25, 0.50, 0.50, 1.00, 0.25, 0.50, 0.50, 0.25, 0.25]
+  - [0.25, 0.50, 0.50, 0.50, 0.25, 0.25, 0.25, 1.00, 0.50, 0.25, 0.25, 0.50]
+  - [0.50, 0.50, 0.50, 0.50, 0.50, 0.50, 0.50, 0.50, 1.00, 0.25, 0.50, 0.25]
+  - [0.25, 0.25, 0.25, 0.25, 0.50, 0.50, 0.50, 0.25, 0.25, 1.00, 0.25, 0.25]
+  - [0.25, 0.25, 0.50, 0.50, 0.25, 0.25, 0.25, 0.25, 0.50, 0.25, 1.00, 0.25]
+  - [0.25, 0.25, 0.25, 0.50, 0.25, 0.25, 0.25, 0.50, 0.25, 0.25, 0.25, 1.00]
+
+# Annexe XIV : santé similaire à la non-vie (segments 1 à 3).
+health_nslt_premium_reserve:
+  medical_expense:      {segment: 1, premium: 0.05,  reserve: 0.057}
+  income_protection:    {segment: 2, premium: 0.085, reserve: 0.14}
+  workers_compensation: {segment: 3, premium: 0.096, reserve: 0.11}
+health_nslt_segment_correlation:
+  - [1.0, 0.5, 0.5]
+  - [0.5, 1.0, 0.5]
+  - [0.5, 0.5, 1.0]
+
+premium_reserve_correlation: 0.5   # article 117 : corrélation primes / réserves dans un segment
+scr_multiplier: 3.0                # SCR primes et réserves = 3 x sigma x volume
+
+# Article 114 : agrégation du module non-vie (primes et réserves, cessation, catastrophe).
+nonlife_module_correlation:
+  premium_reserve_lapse: 0.0
+  premium_reserve_cat: 0.25
+  lapse_cat: 0.0
+
+# Annexe IV de la directive 2009/138 : agrégation du BSCR.
+bscr_correlation:
+  modules: [market, default, life, health, nonlife]
+  matrix:
+    - [1.00, 0.25, 0.25, 0.25, 0.25]
+    - [0.25, 1.00, 0.25, 0.25, 0.50]
+    - [0.25, 0.25, 1.00, 0.25, 0.00]
+    - [0.25, 0.25, 0.25, 1.00, 0.00]
+    - [0.25, 0.50, 0.00, 0.00, 1.00]
+
+# Article 204 : risque opérationnel (termes de croissance non modélisés).
+operational:
+  cap_bscr: 0.30
+  premium_factor_nonlife: 0.03
+  provision_factor_nonlife: 0.03
+  provision_factor_life: 0.0045
+
+# Article 82 : limites d'éligibilité des fonds propres au SCR.
+tiering:
+  tier2_plus_tier3_max: 0.50
+  tier3_max: 0.15

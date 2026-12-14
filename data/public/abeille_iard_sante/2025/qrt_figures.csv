@@ -1,0 +1,39 @@
+template,cell,key,value,label
+S.02.01,R0500,total_assets,4677890690,Total de l'actif
+S.02.01,R0070,investments,3787184741,Placements
+S.02.01,R0270,reinsurance_recoverables,100645866,Montants recouvrables de la réassurance
+S.02.01,R0540,be_nonlife_excl_health,2369530958,BE non-vie (hors santé)
+S.02.01,R0550,rm_nonlife_excl_health,161106113,Marge de risque non-vie (hors santé)
+S.02.01,R0580,be_health_nslt,48757466,BE santé similaire à la non-vie
+S.02.01,R0590,rm_health_nslt,547006,Marge de risque santé NSLT
+S.02.01,R0630,be_health_slt,3470649,BE santé similaire à la vie
+S.02.01,R0640,rm_health_slt,59670,Marge de risque santé SLT
+S.02.01,R0670,be_life,105488521,BE vie (rentes)
+S.02.01,R0680,rm_life,5455812,Marge de risque vie
+S.02.01,R0780,deferred_tax_liabilities,58665803,Passifs d'impôts différés
+S.02.01,R0860,subordinated_liabilities_in_bof,479139623,Passifs subordonnés inclus dans les fonds propres de base
+S.02.01,R0900,total_liabilities,3584062488,Total du passif
+S.02.01,R1000,excess_of_assets,1093828202,Excédent d'actif sur passif
+S.19.01,R0100C0110,paid_prior_years_current,46413267,Paiements de l'année sur survenances antérieures
+S.19.01,R0260C0170,paid_current_year_total,1344122819,Total des paiements de l'année (diagonale)
+S.19.01,R0260C0360,be_claims_gross_total,2568840307,Total BE sinistres brut actualisé
+S.23.01,R0500C0020,tier1_available,1093828202,Fonds propres de niveau 1 disponibles
+S.23.01,R0500C0040,tier2_available,378134640,Fonds propres de niveau 2 disponibles
+S.23.01,R0500C0050,tier3_available,101004982,Fonds propres de niveau 3 disponibles
+S.23.01,R0540C0010,eligible_own_funds_scr,1559491555,Fonds propres éligibles au SCR
+S.23.01,R0540C0050,tier3_eligible,87528712,Fonds propres de niveau 3 éligibles
+S.23.01,R0580,scr,931326706,SCR
+S.23.01,R0600,mcr,386992783,MCR
+S.23.01,R0620,solvency_ratio,1.67,Ratio de couverture du SCR (arrondi publié)
+S.23.01,R0640,mcr_ratio,3.03,Ratio de couverture du MCR (arrondi publié)
+S.23.01,R0790,epifp_nonlife,254803404,Bénéfices attendus des primes futures non-vie
+S.25.01,R0010,scr_market,342109634,Risque de marché
+S.25.01,R0020,scr_default,106535572,Risque de contrepartie
+S.25.01,R0030,scr_life,14593270,Souscription vie
+S.25.01,R0040,scr_health,63253699,Souscription santé
+S.25.01,R0050,scr_nonlife,692659723,Souscription non-vie (USP)
+S.25.01,R0060,diversification,-302198358,Diversification
+S.25.01,R0100,bscr,916953540,BSCR
+S.25.01,R0130,operational,73038969,Risque opérationnel
+S.25.01,R0150,lac_dt,-58665803,Capacité d'absorption des impôts différés
+S.25.01,R0200,scr_total,931326706,SCR

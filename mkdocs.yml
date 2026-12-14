@@ -1,0 +1,9 @@
+site_name: s2-nonlife
+theme:
+  name: material
+  language: fr
+nav:
+  - Accueil: index.md
+  - Méthodes: methodes.md
+  - Hypothèses: hypotheses.md
+  - Journal: changelog.md

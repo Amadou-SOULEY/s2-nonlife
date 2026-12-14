@@ -1,0 +1,11 @@
+# Scénarios ORSA (phase 5). Valeurs indicatives à calibrer.
+horizon_years: 4
+scenarios:
+  central: {}
+  sinistralite_adverse: {loss_ratio_shock: 0.10}
+  cat_bicentenaire: {cat_return_period: 200}
+  krach_actions: {equity_shock: -0.30}
+  hausse_taux: {rate_shift_bp: 100}
+  climat_acpr_court_terme: {source: "ACPR exercice climatique 2023-2024, scénario 2027"}
+reverse_stress_test:
+  target_ratio: 1.0

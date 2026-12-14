@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+site/
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+outputs/
+logs/
+.DS_Store
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Éléments personnels, jamais publiés (voir private/LISEZMOI.md)
+private/

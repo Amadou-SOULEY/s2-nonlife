@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "s2nonlife"
+version = "0.2.0"
+description = "Chaîne Solvabilité 2 non-vie de bout en bout : provisionnement, BE, marge de risque, SCR Formule Standard, bilan, QRT, walk, ORSA et réassurance."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "pyarrow>=14",
+  "pydantic>=2.5",
+  "pyyaml>=6",
+  "typer>=0.12",
+  "loguru>=0.7",
+  "scipy>=1.11",
+  "openpyxl>=3.1",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.35", "plotly>=5.20"]
+report = ["jinja2>=3.1", "plotly>=5.20", "weasyprint>=61"]
+pdf = ["pdfplumber>=0.11"]
+dev = [
+  "pytest>=8",
+  "pytest-cov>=5",
+  "hypothesis>=6.100",
+  "ruff>=0.5",
+  "mypy>=1.10",
+  "pandas-stubs",
+  "types-PyYAML",
+  "types-requests",
+  "chainladder>=0.8",
+  "mkdocs-material>=9.5",
+]
+
+[project.scripts]
+s2 = "s2nonlife.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/s2nonlife"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# B008 : typer déclare ses arguments par des appels dans les valeurs par défaut.
+select = ["E", "F", "I", "B", "UP", "N", "SIM", "NPY", "PD"]
+ignore = ["N803", "N806", "PD011", "B008"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --cov=s2nonlife --cov-report=term-missing"
+markers = [
+  "network: tests qui téléchargent des données publiques (exclus par défaut en CI)",
+]

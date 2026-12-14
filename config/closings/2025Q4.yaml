@@ -1,0 +1,26 @@
+# Arrêté du 31/12/2025.
+closing_date: "2025-12-31"
+regulation: regulation/sf_2015_35.yaml
+rfr_curve:
+  source: "EIOPA RFR mensuel"
+  reference_date: "2025-12-31"
+  file: data/raw/eiopa_rfr_20251231.xlsx      # à télécharger pour remplacer la courbe illustrative
+  with_volatility_adjustment: true
+triangles:
+  - name: raa_demo                            # triangle de démonstration (Mack 1994)
+    file: data/sample/raa.csv
+    kind: paid
+  - name: abeille_paid                        # S.19.01 public d'Abeille IARD & Santé (non cumulé)
+    file: data/public/abeille_iard_sante/2025/s19_01_paid_incremental.csv
+    kind: paid
+    cumulative: false
+public_data:
+  entity: "Abeille IARD & Santé"
+  directory: data/public/abeille_iard_sante/2025
+  source: "SFCR unique 2025 Aéma Groupe, p. 408-436 (chapitre) et p. 603-618 (QRT)"
+  url: "https://www.abeille-assurances.fr/documents/abeille/pdf/corpo/sfcr-unique-aema-groupe-2025.pdf"
+  rfr_file: rfr_illustrative.csv               # courbe illustrative tant que la courbe EIOPA n'est pas chargée
+assumptions:
+  ulae_rate: 0.03            # frais de gestion des sinistres, en % des paiements futurs
+  tail_from_published_be: true
+  cat_lapse_hypothesis: 150000000   # SCR CAT + cessation supposé (non publié), en euros

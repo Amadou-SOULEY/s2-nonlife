@@ -1,0 +1,40 @@
+# Configuration commune à tous les arrêtés.
+# Entité réelle analysée à partir de ses seules publications réglementaires (SFCR, QRT publics).
+# Les calculs sont une reconstruction indépendante : ils ne remplacent pas les chiffres publiés.
+entity:
+  name: "Abeille IARD & Santé"
+  lei: ""                        # voir la page de garde du SFCR
+  currency: EUR
+  tax_rate: 0.2583               # taux d'IS normatif utilisé pour la LAC DT
+  calibration_source: "SFCR unique 2025 Aéma Groupe, chapitre Abeille IARD & Santé et QRT publics"
+
+regulation: regulation/sf_2015_35.yaml   # chemin relatif au dossier config/
+
+lines_of_business:                       # lignes S2 (annexe I du règlement 2015/35)
+  - {code: 1,  name: medical_expense,      label: "Frais de soins",                     module: health_nslt}
+  - {code: 2,  name: income_protection,    label: "Protection du revenu",               module: health_nslt}
+  - {code: 4,  name: motor_liability,      label: "RC automobile",                      module: nonlife}
+  - {code: 5,  name: other_motor,          label: "Autres garanties automobile",        module: nonlife}
+  - {code: 6,  name: marine_aviation,      label: "Maritime, aérien et transport",      module: nonlife}
+  - {code: 7,  name: fire_property,        label: "Incendie et autres dommages",        module: nonlife}
+  - {code: 8,  name: general_liability,    label: "RC générale",                        module: nonlife}
+  - {code: 9,  name: credit_suretyship,    label: "Crédit et caution",                  module: nonlife}
+  - {code: 10, name: legal_expenses,       label: "Protection juridique",               module: nonlife}
+  - {code: 11, name: assistance,           label: "Assistance",                         module: nonlife}
+  - {code: 12, name: misc_financial_loss,  label: "Pertes pécuniaires diverses",        module: nonlife}
+  - {code: 28, name: np_property,          label: "Réassurance non proportionnelle dommages", module: nonlife}
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  outputs: outputs
+  logs: logs
+
+logging:
+  level: INFO
+  json: false        # true en CI / production : une ligne JSON par événement
+
+reserving:
+  tail_factor: 1.0
+  mack_extrapolate_last_sigma: true

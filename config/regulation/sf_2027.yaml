@@ -1,0 +1,10 @@
+# Régime révisé : directive (UE) 2025/2 et règlement délégué (UE) 2026/269, applicable au 30/01/2027.
+# Hérite du régime actuel, seules les différences sont listées.
+name: "SF 2027 (revue Solvabilité 2)"
+inherits: sf_2015_35.yaml
+applies_from: "2027-01-30"
+
+risk_margin:
+  cost_of_capital: 0.0475
+  lambda_decay: 0.96          # SCR projeté de l'année t multiplié par max(0.96^t, 0.5)
+  lambda_floor: 0.50
